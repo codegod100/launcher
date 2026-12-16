@@ -400,11 +400,13 @@ qreal LauncherWindow::homeColW() const {
     const int cols = homeCols();
     return (gridW() - (cols - 1) * Layout::kColGap) / cols;
 }
-qreal LauncherWindow::panelY() const { return insetTop() + 16.0; }
-qreal LauncherWindow::gridTop() const { return panelY() + 54.0 + 16.0; }
+// The Windows button sits in the vertical middle of the screen so it is easy to reach with a thumb.
+qreal LauncherWindow::panelY() const { return (height() - 54.0) / 2.0; }
+qreal LauncherWindow::gridTop() const { return insetTop() + 16.0; }
 
 QRectF LauncherWindow::appsPillRect() const {
-    return QRectF(gridX(), panelY(), gridW(), 54.0);
+    const qreal w = std::min<qreal>(gridW(), 220.0);
+    return QRectF(contentX() + (contentW() - w) / 2.0, panelY(), w, 54.0);
 }
 
 QRectF LauncherWindow::drawerSearchRect() const {
